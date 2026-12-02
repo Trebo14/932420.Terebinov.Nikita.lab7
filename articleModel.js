@@ -33,7 +33,49 @@ function getArticles(publishedOnly, callback) {
     });
 }
 
+function publishArticle(id, callback) {
+    db.get(`SELECT title FROM articles WHERE id = ?`, [id], (err, row) => {
+        if (err)
+            return callback(err);
+        if (!row)
+            return callback(new Error('Статья не найдена.'));
+        if (!row.title || row.title.trim() === '') {
+            const error = new Error('Нельзя опубликовать статью без названия.');
+            error.code = 'ОТСУТСТВУЕТ_НАЗВАНИЕ';
+            return callback(error);
+        }
+
+        const query = `UPDATE articles SET is_published = 1, published_at = CURRENT_TIMESTAMP WHERE id = ?`;
+
+        db.run(query, [id], function(err) {
+            if (err)
+                return callback(err);
+            callback(null, {
+                message: "Статья успешно опубликована.",
+                id
+            });
+        });
+    });
+}
+
+function deleteArticle(id, callback) {
+    const query = `DELETE FROM articles WHERE id = ?`;
+
+    db.run(query, [id], function(err) {
+        if (err)
+            return callback(err);
+        if (this.changes === 0)
+            return callback(new Error('Статья не найдена.'));
+        callback(null, {
+            message: 'Статья успешно удалена.',
+            id
+        });
+    });
+}
+
 module.exports = {
     createArticle,
-    getArticles
+    getArticles,
+    publishArticle,
+    deleteArticle
 };
