@@ -1,11 +1,22 @@
-# Каталог книг с поиском и фильтрацией по автору и году
-Учебная лабораторная работа №6.
+# База данных для статей блога.
+Учебная лабораторная работа №7.
+
 
 ## Что реализовано
-- Инициализирован проект: `npm init`, установлен `express@5.2.1`.
-- Статические файлы (`HTML`, `CSS`, `JS`, изображения) отдаются из папки `public/`
-  через `express.static`.
-- Сервер запускается на порту `3000` (или из переменной окружения `PORT`).
+- Инициализирован проект и установлен пакет `sqlite3` для работы с базой данных.
+- Создан модуль `database.js`, который автоматически создает файл БД `database.sqlite` и таблицу `articles` (с полями `id`, `title`, `content`, `is_published`, `published_at`) при первом запуске.
+- Логика работы с базой данных вынесена в отдельный модуль `articleModel.js`.
+- Реализованы CRUD-функции:
+  - `createArticle`
+  - `getArticles`
+  - `publishArticle`
+  - `deleteArticle`
+- В `server.js` интегрированы REST-маршруты:
+  - `GET /api/articles` - получение статей.
+  - `POST /api/articles` - создание новой статьи (черновика).
+  - `PUT /api/articles/:id/publish` - публикация статьи.
+  - `DELETE /api/articles/:id` - удаление статьи.
+
 
 ## Структура файлов
 - `public` 
@@ -38,10 +49,12 @@
 - `package.json`
 - `package-lock.json`
 - `server.js`
+- `database.js`
+- `articleModel.js`
 
 
 ## Запуск
-- npm install
+- npm install (порт - 3000)
 - rnpm start
 
 
