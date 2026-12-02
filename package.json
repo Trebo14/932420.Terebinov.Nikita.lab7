@@ -22,6 +22,10 @@
   },
   "homepage": "https://github.com/Trebo14/932420.Terebinov.Nikita.lab6#readme",
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "sqlite3": "^6.0.1"
+  },
+  "allowScripts": {
+    "sqlite3@6.0.1": true
   }
 }
