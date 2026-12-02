@@ -75,7 +75,7 @@ app.post('/api/articles', (req, res) => {
         return res.status(400).json({ error: 'Название (title) и содержание (content) статьи обязательны.' });
     }
 
-    articleModel.createArticle({ title, content }, (err, article) => {
+    articleModel.createArticle(title, content, (err, article) => {
         if (err) {
             console.error('Ошибка при создании статьи:', err);
             return res.status(500).json({ error: 'Ошибка сервера при создании статьи.' });
